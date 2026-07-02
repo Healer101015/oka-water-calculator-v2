@@ -1,0 +1,836 @@
+{
+  "id": "newcastle",
+  "capturedAt": "2026-07-02T23:43:39.968Z",
+  "inputs": {
+    "communityName": "Newcastle",
+    "medianIncome": 69000,
+    "povertyIncome": 19000,
+    "belowPovertyPercent": 13,
+    "customerCount": 5200,
+    "avgMonthlyUsage": 5400,
+    "waterLossPercent": 9,
+    "compareUsageLevels": [
+      2000,
+      5000,
+      10000
+    ],
+    "operatingCost": 1600000,
+    "debtPayments": 210000,
+    "debtTerm": 20,
+    "infrastructureCost": 9000000,
+    "interestRate": 2.2,
+    "assetLifespan": 50,
+    "projectionPeriod": 20,
+    "inflationRate": 3,
+    "customerGrowthRate": 1.2,
+    "interestAdjustment": 0.3,
+    "targetReserve": 1200000,
+    "targetYear": 20,
+    "includeReserveInRevenue": true,
+    "loans": [
+      {
+        "name": "Plant Expansion Loan",
+        "amount": 1500000,
+        "interest": 3.1,
+        "term": 25,
+        "year": 4
+      }
+    ],
+    "projects": [
+      {
+        "name": "Plant Expansion",
+        "cost": 1200000,
+        "year": 7,
+        "funding": "reserves"
+      }
+    ],
+    "grants": [
+      {
+        "name": "Federal Infrastructure Grant",
+        "amount": 400000,
+        "year": 3
+      }
+    ],
+    "currentBaseRate": 11,
+    "currentAddonFee": 1,
+    "currentTiers": [
+      {
+        "enabled": true,
+        "limit": 2000,
+        "rate": 3.1
+      },
+      {
+        "enabled": true,
+        "limit": 5000,
+        "rate": 4.1
+      },
+      {
+        "enabled": true,
+        "limit": 10000,
+        "rate": 6.1
+      },
+      {
+        "enabled": true,
+        "limit": 30000,
+        "rate": 7.2
+      }
+    ],
+    "futureBaseRate": 22,
+    "futureAddonFee": 3,
+    "futureTiers": [
+      {
+        "enabled": true,
+        "limit": 2000,
+        "rate": 5.1
+      },
+      {
+        "enabled": true,
+        "limit": 5000,
+        "rate": 7.1
+      },
+      {
+        "enabled": true,
+        "limit": 10000,
+        "rate": 9.1
+      },
+      {
+        "enabled": true,
+        "limit": 30000,
+        "rate": 11.2
+      }
+    ]
+  },
+  "currentResults": {
+    "tierBreakdown": [
+      {
+        "gallons": 2000,
+        "rate": 3.1,
+        "cost": 6.2,
+        "enabled": true
+      },
+      {
+        "gallons": 3000,
+        "rate": 4.1,
+        "cost": 12.299999999999999,
+        "enabled": true
+      },
+      {
+        "gallons": 400,
+        "rate": 6.1,
+        "cost": 2.44,
+        "enabled": true
+      },
+      {
+        "gallons": 0,
+        "rate": 7.2,
+        "cost": 0,
+        "enabled": true
+      }
+    ],
+    "baseRateCost": 11,
+    "addonFeeCost": 1,
+    "totalBill": 32.94,
+    "affordabilityMHI": 0.005728695652173913,
+    "revenuePieData": [
+      {
+        "label": "Base Rate",
+        "value": 11
+      },
+      {
+        "label": "Add-on Fee",
+        "value": 1
+      },
+      {
+        "label": "Tier 1",
+        "value": 6.2
+      },
+      {
+        "label": "Tier 2",
+        "value": 12.299999999999999
+      },
+      {
+        "label": "Tier 3",
+        "value": 2.44
+      }
+    ],
+    "annualRevenue": 2055456,
+    "annualRevenueNeed": 1990000,
+    "currentYearGrants": 0,
+    "operatingCost": 1600000,
+    "existingDebtPayments": 210000,
+    "nearTermProjectDebt": 0,
+    "totalDebtPayments": 210000,
+    "infrastructureReserve": 180000,
+    "revenueGap": 65456,
+    "revenuePercentage": 103.28924623115579,
+    "billComparison": [
+      {
+        "usage": 2000,
+        "bill": 18.2,
+        "affordability": 0.0031652173913043475,
+        "status": {
+          "label": "Affordable",
+          "class": "bg-success"
+        }
+      },
+      {
+        "usage": 5000,
+        "bill": 30.5,
+        "affordability": 0.005304347826086957,
+        "status": {
+          "label": "Affordable",
+          "class": "bg-success"
+        }
+      },
+      {
+        "usage": 10000,
+        "bill": 61,
+        "affordability": 0.010608695652173913,
+        "status": {
+          "label": "Affordable",
+          "class": "bg-success"
+        }
+      }
+    ]
+  },
+  "futureResults": {
+    "tierBreakdown": [
+      {
+        "gallons": 2000,
+        "rate": 5.1,
+        "cost": 10.2,
+        "enabled": true
+      },
+      {
+        "gallons": 3000,
+        "rate": 7.1,
+        "cost": 21.299999999999997,
+        "enabled": true
+      },
+      {
+        "gallons": 400,
+        "rate": 9.1,
+        "cost": 3.64,
+        "enabled": true
+      },
+      {
+        "gallons": 0,
+        "rate": 11.2,
+        "cost": 0,
+        "enabled": true
+      }
+    ],
+    "baseRateCost": 22,
+    "addonFeeCost": 3,
+    "totalBill": 60.13999999999999,
+    "affordabilityMHI": 0.010459130434782608,
+    "revenuePieData": [
+      {
+        "label": "Base Rate",
+        "value": 22
+      },
+      {
+        "label": "Add-on Fee",
+        "value": 3
+      },
+      {
+        "label": "Tier 1",
+        "value": 10.2
+      },
+      {
+        "label": "Tier 2",
+        "value": 21.299999999999997
+      },
+      {
+        "label": "Tier 3",
+        "value": 3.64
+      }
+    ],
+    "annualRevenue": 3752735.9999999995,
+    "annualRevenueNeed": 1990000,
+    "nearTermGrants": 0,
+    "existingDebtPayments": 210000,
+    "nearTermProjectDebt": 0,
+    "totalDebtPayments": 210000,
+    "operatingCost": 1600000,
+    "infrastructureReserve": 180000,
+    "revenueGap": 1762735.9999999995,
+    "revenuePercentage": 188.57969849246228,
+    "billComparison": [
+      {
+        "usage": 2000,
+        "bill": 35.2,
+        "affordability": 0.006121739130434783,
+        "status": {
+          "label": "Affordable",
+          "class": "bg-success"
+        }
+      },
+      {
+        "usage": 5000,
+        "bill": 56.5,
+        "affordability": 0.00982608695652174,
+        "status": {
+          "label": "Affordable",
+          "class": "bg-success"
+        }
+      },
+      {
+        "usage": 10000,
+        "bill": 102,
+        "affordability": 0.017739130434782608,
+        "status": {
+          "label": "Moderate",
+          "class": "bg-warning"
+        }
+      }
+    ]
+  },
+  "waterLossResults": {
+    "waterLossVolume": 33325714.285714284,
+    "currentWaterLossFinancial": 203286.8571428571,
+    "currentWaterLossPercent": 0.09890109890109888,
+    "futureWaterLossFinancial": 371149.7142857142,
+    "futureWaterLossPercent": 0.0989010989010989,
+    "currentPovertyPercent": 0.02080421052631579,
+    "futurePovertyPercent": 0.03798315789473684
+  },
+  "advisor": {
+    "idealRates": {
+      "baseRate": 11.41,
+      "addonFee": 1,
+      "tiers": [
+        {
+          "enabled": true,
+          "limit": 2700,
+          "rate": 2.82,
+          "originalIndex": 0
+        },
+        {
+          "enabled": true,
+          "limit": 6480,
+          "rate": 4.23,
+          "originalIndex": 1
+        },
+        {
+          "enabled": true,
+          "limit": 13500,
+          "rate": 7.05,
+          "originalIndex": 2
+        },
+        {
+          "enabled": true,
+          "limit": null,
+          "rate": 11.27,
+          "originalIndex": 3
+        }
+      ]
+    },
+    "projection": [
+      {
+        "year": 0,
+        "baseRate": 11,
+        "addonFee": 1,
+        "tier1Rate": 3.1,
+        "tier1Limit": 2000,
+        "tier2Rate": 4.1,
+        "tier2Limit": 5000,
+        "tier3Rate": 6.1,
+        "tier3Limit": 10000,
+        "tier4Rate": 7.2,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.99999999997,
+        "expectedRevenue": 2055456,
+        "neededRevenue": 1910581.4991175674,
+        "revenueGap": 144874.50088243256,
+        "reserveBalance": 144874.50088243256,
+        "customerCount": 5200,
+        "operatingCost": 1600000,
+        "affordabilityMHI": 0.005728695652173913,
+        "affordabilityLowIncome": 0.02080421052631579
+      },
+      {
+        "year": 1,
+        "baseRate": 11.02,
+        "addonFee": 1,
+        "tier1Rate": 3.09,
+        "tier1Limit": 2035,
+        "tier2Rate": 4.11,
+        "tier2Limit": 5074,
+        "tier3Rate": 6.15,
+        "tier3Limit": 10175,
+        "tier4Rate": 7.4,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.99999999994,
+        "expectedRevenue": 2071491.5569919995,
+        "neededRevenue": 1961598.9440910944,
+        "revenueGap": 109892.61290090508,
+        "reserveBalance": 261136.29162792105,
+        "customerCount": 5262,
+        "operatingCost": 1648000,
+        "affordabilityMHI": 0.005704928695652174,
+        "affordabilityLowIncome": 0.020717898947368422
+      },
+      {
+        "year": 2,
+        "baseRate": 11.41,
+        "addonFee": 1,
+        "tier1Rate": 2.82,
+        "tier1Limit": 2068,
+        "tier2Rate": 4.23,
+        "tier2Limit": 5144,
+        "tier3Rate": 6.2,
+        "tier3Limit": 10341,
+        "tier4Rate": 7.59,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 210000.00000000006,
+        "expectedRevenue": 2098720.390001664,
+        "neededRevenue": 2014146.9124138274,
+        "revenueGap": 84573.47758783656,
+        "reserveBalance": 355389.6427537988,
+        "customerCount": 5326,
+        "operatingCost": 1697440,
+        "affordabilityMHI": 0.005711380869565218,
+        "affordabilityLowIncome": 0.020741330526315792
+      },
+      {
+        "year": 3,
+        "baseRate": 11.41,
+        "addonFee": 1,
+        "tier1Rate": 2.82,
+        "tier1Limit": 2100,
+        "tier2Rate": 4.23,
+        "tier2Limit": 5211,
+        "tier3Rate": 6.24,
+        "tier3Limit": 10499,
+        "tier4Rate": 7.77,
+        "capitalImprovements": 0,
+        "grants": 400000,
+        "newDebt": 0,
+        "totalDebtService": 210000.00000000012,
+        "expectedRevenue": 2112939.648754142,
+        "neededRevenue": 1668271.3197862422,
+        "revenueGap": 444668.3289679,
+        "reserveBalance": 1237259.7688450713,
+        "customerCount": 5389,
+        "operatingCost": 1748363.2,
+        "affordabilityMHI": 0.00568189391304348,
+        "affordabilityLowIncome": 0.02063424631578948
+      },
+      {
+        "year": 4,
+        "baseRate": 11.41,
+        "addonFee": 1,
+        "tier1Rate": 2.82,
+        "tier1Limit": 2130,
+        "tier2Rate": 4.23,
+        "tier2Limit": 5274,
+        "tier3Rate": 6.28,
+        "tier3Limit": 10649,
+        "tier4Rate": 7.94,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 1500000,
+        "totalDebtService": 209999.9999999999,
+        "expectedRevenue": 2127568.3984120265,
+        "neededRevenue": 2124019.4593798295,
+        "revenueGap": 3548.9390321969986,
+        "reserveBalance": 1282996.2039450954,
+        "customerCount": 5454,
+        "operatingCost": 1800814.0960000001,
+        "affordabilityMHI": 0.005653391304347825,
+        "affordabilityLowIncome": 0.02053073684210526
+      },
+      {
+        "year": 5,
+        "baseRate": 11.71,
+        "addonFee": 1,
+        "tier1Rate": 2.87,
+        "tier1Limit": 2159,
+        "tier2Rate": 4.33,
+        "tier2Limit": 5334,
+        "tier3Rate": 6.47,
+        "tier3Limit": 10792,
+        "tier4Rate": 8.31,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 210000.00000000017,
+        "expectedRevenue": 2191124.698681656,
+        "neededRevenue": 2181440.0431612246,
+        "revenueGap": 9684.655520431232,
+        "reserveBalance": 1340510.051265751,
+        "customerCount": 5520,
+        "operatingCost": 1854838.51888,
+        "affordabilityMHI": 0.005753234782608695,
+        "affordabilityLowIncome": 0.020893326315789475
+      },
+      {
+        "year": 6,
+        "baseRate": 11.95,
+        "addonFee": 1,
+        "tier1Rate": 2.91,
+        "tier1Limit": 2186,
+        "tier2Rate": 4.41,
+        "tier2Limit": 5391,
+        "tier3Rate": 7.25,
+        "tier3Limit": 10927,
+        "tier4Rate": 8.82,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.99999999988,
+        "expectedRevenue": 2246204.795815296,
+        "neededRevenue": 2240583.244456061,
+        "revenueGap": 5621.551359234843,
+        "reserveBalance": 1399976.8667299852,
+        "customerCount": 5586,
+        "operatingCost": 1910483.6744464003,
+        "affordabilityMHI": 0.005827923478260869,
+        "affordabilityLowIncome": 0.021164564210526315
+      },
+      {
+        "year": 7,
+        "baseRate": 12.19,
+        "addonFee": 1,
+        "tier1Rate": 2.96,
+        "tier1Limit": 2212,
+        "tier2Rate": 4.49,
+        "tier2Limit": 5445,
+        "tier3Rate": 7.57,
+        "tier3Limit": 11056,
+        "tier4Rate": 9.59,
+        "capitalImprovements": 1200000,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 210000.00000000017,
+        "expectedRevenue": 2309862.937481692,
+        "neededRevenue": 2301500.7417897433,
+        "revenueGap": 8362.195691948757,
+        "reserveBalance": 217297.64210607714,
+        "customerCount": 5653,
+        "operatingCost": 1967798.1846797923,
+        "affordabilityMHI": 0.005922024347826087,
+        "affordabilityLowIncome": 0.02150629894736842
+      },
+      {
+        "year": 8,
+        "baseRate": 12.36,
+        "addonFee": 1,
+        "tier1Rate": 3,
+        "tier1Limit": 2236,
+        "tier2Rate": 4.56,
+        "tier2Limit": 5497,
+        "tier3Rate": 7.67,
+        "tier3Limit": 11178,
+        "tier4Rate": 10.46,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.99999999985,
+        "expectedRevenue": 2368074.790555111,
+        "neededRevenue": 2364245.7640434355,
+        "revenueGap": 3829.026511675678,
+        "reserveBalance": 231298.49537416946,
+        "customerCount": 5721,
+        "operatingCost": 2026832.1302201862,
+        "affordabilityMHI": 0.005999276521739131,
+        "affordabilityLowIncome": 0.021786846315789477
+      },
+      {
+        "year": 9,
+        "baseRate": 12.55,
+        "addonFee": 1,
+        "tier1Rate": 3.11,
+        "tier1Limit": 2259,
+        "tier2Rate": 4.63,
+        "tier2Limit": 5546,
+        "tier3Rate": 7.79,
+        "tier3Limit": 11294,
+        "tier4Rate": 11.72,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.99999999956,
+        "expectedRevenue": 2439736.5589007586,
+        "neededRevenue": 2428873.1369647384,
+        "revenueGap": 10863.421936020255,
+        "reserveBalance": 254027.851258389,
+        "customerCount": 5789,
+        "operatingCost": 2087637.094126792,
+        "affordabilityMHI": 0.006107533913043479,
+        "affordabilityLowIncome": 0.022179991578947372
+      },
+      {
+        "year": 10,
+        "baseRate": 12.71,
+        "addonFee": 1,
+        "tier1Rate": 3.19,
+        "tier1Limit": 2281,
+        "tier2Rate": 4.69,
+        "tier2Limit": 5593,
+        "tier3Rate": 7.9,
+        "tier3Limit": 11404,
+        "tier4Rate": 12.57,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 210000,
+        "expectedRevenue": 2503897.6138122417,
+        "neededRevenue": 2495439.331073681,
+        "revenueGap": 8458.28273856081,
+        "reserveBalance": 276135.41296479123,
+        "customerCount": 5859,
+        "operatingCost": 2150266.2069505956,
+        "affordabilityMHI": 0.006193826086956523,
+        "affordabilityLowIncome": 0.022493368421052637
+      },
+      {
+        "year": 11,
+        "baseRate": 12.91,
+        "addonFee": 1,
+        "tier1Rate": 3.25,
+        "tier1Limit": 2302,
+        "tier2Rate": 4.76,
+        "tier2Limit": 5637,
+        "tier3Rate": 8,
+        "tier3Limit": 11509,
+        "tier4Rate": 12.74,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 210000,
+        "expectedRevenue": 2571189.5860583307,
+        "neededRevenue": 2564002.5110058915,
+        "revenueGap": 7187.075052439235,
+        "reserveBalance": 298905.2248581781,
+        "customerCount": 5929,
+        "operatingCost": 2214774.1931591136,
+        "affordabilityMHI": 0.006284866086956522,
+        "affordabilityLowIncome": 0.022823987368421055
+      },
+      {
+        "year": 12,
+        "baseRate": 12.73,
+        "addonFee": 1,
+        "tier1Rate": 3.64,
+        "tier1Limit": 2322,
+        "tier2Rate": 4.7,
+        "tier2Limit": 5679,
+        "tier3Rate": 7.9,
+        "tier3Limit": 11609,
+        "tier4Rate": 12.59,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.99999999997,
+        "expectedRevenue": 2638815.8057282018,
+        "neededRevenue": 2634622.586336068,
+        "revenueGap": 4193.219392133877,
+        "reserveBalance": 320678.1540168301,
+        "customerCount": 6000,
+        "operatingCost": 2281217.4189538867,
+        "affordabilityMHI": 0.006373683478260869,
+        "affordabilityLowIncome": 0.023146534736842105
+      },
+      {
+        "year": 13,
+        "baseRate": 12.6,
+        "addonFee": 1,
+        "tier1Rate": 3.99,
+        "tier1Limit": 2341,
+        "tier2Rate": 4.65,
+        "tier2Limit": 5719,
+        "tier3Rate": 7.82,
+        "tier3Limit": 11704,
+        "tier4Rate": 12.46,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.9999999999,
+        "expectedRevenue": 2708099.9442280475,
+        "neededRevenue": 2707361.2639261503,
+        "revenueGap": 738.6803018972278,
+        "reserveBalance": 341023.26121216966,
+        "customerCount": 6072,
+        "operatingCost": 2349653.9415225037,
+        "affordabilityMHI": 0.006463467826086957,
+        "affordabilityLowIncome": 0.02347259368421053
+      },
+      {
+        "year": 14,
+        "baseRate": 12.57,
+        "addonFee": 1,
+        "tier1Rate": 4.32,
+        "tier1Limit": 2359,
+        "tier2Rate": 4.64,
+        "tier2Limit": 5757,
+        "tier3Rate": 7.8,
+        "tier3Limit": 11794,
+        "tier4Rate": 12.41,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.99999999994,
+        "expectedRevenue": 2792671.8917176225,
+        "neededRevenue": 2782282.101843935,
+        "revenueGap": 10389.78987368755,
+        "reserveBalance": 373903.4863553521,
+        "customerCount": 6145,
+        "operatingCost": 2420143.559768179,
+        "affordabilityMHI": 0.006586281739130434,
+        "affordabilityLowIncome": 0.023918602105263156
+      },
+      {
+        "year": 15,
+        "baseRate": 12.47,
+        "addonFee": 1,
+        "tier1Rate": 4.62,
+        "tier1Limit": 2376,
+        "tier2Rate": 4.6,
+        "tier2Limit": 5793,
+        "tier3Rate": 7.73,
+        "tier3Limit": 11879,
+        "tier4Rate": 12.33,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.9999999998,
+        "expectedRevenue": 2862482.2174595445,
+        "neededRevenue": 2859450.5648992527,
+        "revenueGap": 3031.652560291812,
+        "reserveBalance": 402189.79322299204,
+        "customerCount": 6219,
+        "operatingCost": 2492747.866561224,
+        "affordabilityMHI": 0.00667087304347826,
+        "affordabilityLowIncome": 0.024225802105263154
+      },
+      {
+        "year": 16,
+        "baseRate": 12.45,
+        "addonFee": 1,
+        "tier1Rate": 4.9,
+        "tier1Limit": 2392,
+        "tier2Rate": 4.59,
+        "tier2Limit": 5827,
+        "tier3Rate": 7.73,
+        "tier3Limit": 11960,
+        "tier4Rate": 12.31,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.99999999985,
+        "expectedRevenue": 2943655.569370539,
+        "neededRevenue": 2938934.0818462307,
+        "revenueGap": 4721.487524308264,
+        "reserveBalance": 435395.0703996114,
+        "customerCount": 6293,
+        "operatingCost": 2567530.302558061,
+        "affordabilityMHI": 0.006778699130434782,
+        "affordabilityLowIncome": 0.02461738105263158
+      },
+      {
+        "year": 17,
+        "baseRate": 12.38,
+        "addonFee": 1,
+        "tier1Rate": 5.23,
+        "tier1Limit": 2407,
+        "tier2Rate": 4.56,
+        "tier2Limit": 5860,
+        "tier3Rate": 7.69,
+        "tier3Limit": 12037,
+        "tier4Rate": 12.24,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 210000.00000000017,
+        "expectedRevenue": 3027830.0117716175,
+        "neededRevenue": 3020802.104301618,
+        "revenueGap": 7027.907469999511,
+        "reserveBalance": 474719.8552540925,
+        "customerCount": 6369,
+        "operatingCost": 2644556.211634803,
+        "affordabilityMHI": 0.006889859130434783,
+        "affordabilityLowIncome": 0.02502106736842105
+      },
+      {
+        "year": 18,
+        "baseRate": 12.3,
+        "addonFee": 1,
+        "tier1Rate": 5.54,
+        "tier1Limit": 2422,
+        "tier2Rate": 4.54,
+        "tier2Limit": 5891,
+        "tier3Rate": 7.63,
+        "tier3Limit": 12110,
+        "tier4Rate": 12.16,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 209999.99999999994,
+        "expectedRevenue": 3112219.3676915043,
+        "neededRevenue": 3105126.1674306663,
+        "revenueGap": 7093.200260838028,
+        "reserveBalance": 518430.84773406526,
+        "customerCount": 6445,
+        "operatingCost": 2723892.897983847,
+        "affordabilityMHI": 0.006997913043478261,
+        "affordabilityLowIncome": 0.025413473684210527
+      },
+      {
+        "year": 19,
+        "baseRate": 12.29,
+        "addonFee": 1,
+        "tier1Rate": 5.83,
+        "tier1Limit": 2436,
+        "tier2Rate": 4.53,
+        "tier2Limit": 5920,
+        "tier3Rate": 7.62,
+        "tier3Limit": 12180,
+        "tier4Rate": 12.14,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 210000.00000000012,
+        "expectedRevenue": 3202854.546574071,
+        "neededRevenue": 3191979.9524535863,
+        "revenueGap": 10874.594120484777,
+        "reserveBalance": 571120.5717610595,
+        "customerCount": 6523,
+        "operatingCost": 2805609.6849233625,
+        "affordabilityMHI": 0.00711631304347826,
+        "affordabilityLowIncome": 0.025843452631578948
+      },
+      {
+        "year": 20,
+        "baseRate": 11.77,
+        "addonFee": 1,
+        "tier1Rate": 5.86,
+        "tier1Limit": 2449,
+        "tier2Rate": 4.35,
+        "tier2Limit": 5948,
+        "tier3Rate": 7.29,
+        "tier3Limit": 12246,
+        "tier4Rate": 11.63,
+        "capitalImprovements": 0,
+        "grants": 0,
+        "newDebt": 0,
+        "totalDebtService": 87104.4637571564,
+        "expectedRevenue": 3165180.442798489,
+        "neededRevenue": 3158543.8147843503,
+        "revenueGap": 6636.628014138434,
+        "reserveBalance": 625133.2901567642,
+        "customerCount": 6601,
+        "operatingCost": 2889777.9754710635,
+        "affordabilityMHI": 0.006949215652173912,
+        "affordabilityLowIncome": 0.025236625263157893
+      }
+    ]
+  }
+}

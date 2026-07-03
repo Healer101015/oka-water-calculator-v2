@@ -16,5 +16,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/engine"]
+  "include": ["src/engine"],
+  "exclude": ["src/engine/__tests__"]
 }

@@ -15,6 +15,13 @@ import {
   saveDraft,
 } from './io/urlState';
 
+/**
+ * The route present when the page loaded, captured before any hash rewriting
+ * (useHashSync normalizes the hash on mount, which would drop ?profile= /
+ * ?profileUrl= params before the async boot could read them).
+ */
+const INITIAL_ROUTE = parseHash(location.hash);
+
 /** Loads the boot profile per the documented precedence, once. */
 function useBoot(presets: PresetEntry[]) {
   const booted = useRef(false);
@@ -26,7 +33,7 @@ function useBoot(presets: PresetEntry[]) {
   useEffect(() => {
     if (booted.current || presets.length === 0) return;
     booted.current = true;
-    const route = parseHash(location.hash);
+    const route = INITIAL_ROUTE;
     setMode(route.mode);
     setWizardStep(route.wizardStep);
 

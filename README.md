@@ -1,32 +1,93 @@
-# React + TypeScript + Vite
+# Oka' Water Rate Planner (v2)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A ground-up rebuild of the Oka' Institute water pricing calculator: a static,
+client-side web tool that helps water systems compare rate structures, test
+affordability, and plan a financially sustainable future. No server, no
+accounts — nothing entered leaves the browser unless the user exports or
+shares it.
 
-Currently, two official plugins are available:
+**Status: development version.** Calculations carry golden-master parity with
+the original tool but have not yet been reviewed by a certified rate analyst.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Two modes, one engine
 
-## React Compiler
+- **Guided** — a six-step wizard for community water managers: required
+  fields only, plain-language results, "why we ask" context on every step.
+- **Advanced** — every input beside a tabbed results dashboard, for Oka'
+  staff and analysts.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Switching modes never loses data; both drive the same profile and the same
+calculation engine.
 
-## Expanding the Oxlint configuration
+## What it computes
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- Current vs What-If rate comparison: bill breakdowns, revenue vs need,
+  bill impact at multiple usage levels.
+- Affordability: % of median household income vs the EPA guideline, an
+  optional combined-utilities basis, and poverty-level burden.
+- Sustainability metrics: operating ratio (target ≥ 1.25), debt service
+  coverage ratio (target ≥ 1.2), reserve adequacy, cost recovery %.
+- Multi-year projection: inflation, customer growth, loans, capital projects,
+  grants, reserve roll-forward from a real starting balance.
+- **Financial Advisor**: a deterministic, rule-based plan that derives a
+  long-term target structure (affordability-capped) and steps rates toward it
+  under a rate-shock guard. Not AI; not a certified rate study.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Rate structures support **unlimited tiers** and **multiple customer classes**
+(residential/commercial/industrial/wholesale, inside/outside city limits) via
+multipliers or full per-class overrides, with optional usage-distribution
+histograms for accurate tiered revenue.
+
+## Architecture
+
+```
+src/engine/    Pure TypeScript calculation engine — no React, no DOM.
+               Zod schemas define the CommunityProfile domain model and the
+               published JSON contract. One unified projection loop powers
+               both the What-If view and the Advisor. `withTrace` emits the
+               Show Math explanations from the same code that computes.
+src/app/       React UI (Vite + React 19 + Zustand + Bootstrap 5 + Chart.js).
+public/profiles/  Sample Community Profiles (Ada default + 8 more).
+public/schema/    community-profile.v1.schema.json — the integration contract.
+fixtures/golden/  Outputs captured from the ORIGINAL tool; the golden-master
+                  tests hold the new engine to cent-level parity. Intentional
+                  fixes are documented in fixtures/golden/DIVERGENCES.md.
+e2e/           Headless browser smoke test (Playwright).
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Commands
+
+```
+npm run dev          # local dev server
+npm test             # engine unit + property + golden-master tests
+npm run typecheck    # app + engine (DOM-free) typechecks
+npm run build        # static production build in dist/
+node e2e/smoke.mjs   # headless smoke test against dist/
+npx tsx scripts/generate-profiles.ts   # regenerate presets + JSON schema
+npm run capture:golden                 # re-capture fixtures from the old repo
+```
+
+Deploy `dist/` to any static host (GitHub Pages, WIX iframe embed). The build
+uses relative paths and hash routing, so no server configuration is needed.
+
+## Data & integration
+
+- **JSON profile** (canonical): validated against
+  `public/schema/community-profile.v1.schema.json`, versioned with a
+  migration chain for future schema changes.
+- **Legacy CSV import**: sectioned CSVs exported by the original calculator
+  convert automatically (one-way).
+- **Deep links**: `#/advanced?profile=<compressed JSON>` carries a full
+  profile inside a shareable URL; `#/advanced?profileUrl=<hosted JSON URL>`
+  loads a profile from an external system — the hook for a future Power
+  Pages / case-management portal ("open in calculator" button).
+- **Drafts** autosave to localStorage.
+
+## Relationship to the original tool
+
+The original repo (`oka-water-calculator`) remains the deployed tool and the
+golden-master reference. Fixtures were captured by replaying its own scripts
+(see `fixtures/capture/harness.mjs`). The new engine reproduces its What-If
+numbers exactly in legacy-compat configuration; ten deliberate fixes (e.g.
+advisor debt handling, grants double-counted into reserves, the missing
+starting-reserve input) are documented in `fixtures/golden/DIVERGENCES.md`.

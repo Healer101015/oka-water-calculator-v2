@@ -1,10 +1,6 @@
 ﻿/** The tool's chart components (Chart.js via react-chartjs-2). */
 import { Bar, Doughnut, Line } from 'react-chartjs-2';
-import type {
-  ProjectionYear,
-  RateStructure,
-  ScenarioResult,
-} from '../../engine';
+import type { ProjectionYear, ScenarioResult } from '../../engine';
 import { money, pct } from '../format';
 import { ChartCard } from './ChartCard';
 import { GRID_OPTS, INK, SERIES, moneyTick, tierColor } from './theme';
@@ -333,6 +329,3 @@ export function ReserveSparkline({ years }: { years: ProjectionYear[] }) {
   );
 }
 
-export function tiersLabel(rates: RateStructure): string {
-  return rates.tiers.map((t) => `$${t.rate.toFixed(2)}${t.upTo ? ` to ${t.upTo.toLocaleString()} gal` : '+'}`).join(', ');
-}

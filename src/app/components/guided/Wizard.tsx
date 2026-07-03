@@ -21,7 +21,7 @@ interface StepDef {
   isComplete: (p: ReturnType<typeof useAppStore.getState>['profile']) => boolean;
 }
 
-export const WIZARD_STEPS: StepDef[] = [
+const WIZARD_STEPS: StepDef[] = [
   {
     title: 'Your community',
     why: 'Affordability is measured against what households here actually earn. Census QuickFacts has both numbers if you don’t know them.',

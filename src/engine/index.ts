@@ -96,3 +96,7 @@ export { deriveIdealRates, roundToCurrency } from './advisor/idealRates';
 export { planTransition } from './advisor/transition';
 export { createTracer } from './trace';
 export type { Tracer } from './trace';
+export { migrateProfile, ProfileMigrationError, CURRENT_SCHEMA_VERSION } from './migrate/versions';
+export { fromLegacyCsv, LegacyCsvError } from './migrate/fromLegacyCsv';
+export { fromLegacyState, convertLegacyTiers } from './migrate/fromLegacyState';
+export type { LegacyState, LegacyTier } from './migrate/fromLegacyState';

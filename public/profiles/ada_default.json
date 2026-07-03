@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Ada, Oklahoma",
+    "source": "preset"
+  },
+  "demographics": {
+    "medianHouseholdIncome": 43500,
+    "povertyIncomeThreshold": 27750,
+    "pctBelowPoverty": 19
+  },
+  "system": {
+    "waterLossPct": 22,
+    "compareUsageLevels": [
+      2000,
+      5000,
+      10000
+    ]
+  },
+  "customerClasses": [
+    {
+      "id": "residential",
+      "name": "Residential",
+      "kind": "residential",
+      "outsideCityLimits": false,
+      "customerCount": 6200,
+      "avgMonthlyUsage": 5800
+    }
+  ],
+  "financial": {
+    "operatingCost": 3850000,
+    "existingDebt": {
+      "annualPayment": 425000,
+      "remainingYears": 20
+    },
+    "projectionYears": 15,
+    "infrastructure": {
+      "replacementCost": 14500000,
+      "assetLifespanYears": 40,
+      "fundingMethod": "straight-line"
+    },
+    "reserves": {
+      "startingBalance": 0,
+      "target": 1950000,
+      "targetYear": 8,
+      "interestPct": 3.5,
+      "includeInRevenueNeed": true
+    },
+    "inflationPct": 2.5,
+    "customerGrowthPct": 0.3,
+    "interestAdjustmentPct": 0.1,
+    "projects": [
+      {
+        "id": "project-1",
+        "name": "Distribution Pipeline Replacement",
+        "cost": 1200000,
+        "year": 3,
+        "funding": "loan",
+        "loanTermYears": 40,
+        "loanInterestPct": 3.5
+      }
+    ],
+    "loans": [
+      {
+        "id": "loan-1",
+        "name": "Water Treatment Plant Upgrade",
+        "amount": 2500000,
+        "interestPct": 3.2,
+        "termYears": 25,
+        "startYear": 0
+      }
+    ],
+    "grants": [
+      {
+        "id": "grant-1",
+        "name": "Rural Water Infrastructure Grant",
+        "amount": 750000,
+        "year": 2
+      }
+    ]
+  },
+  "rates": {
+    "current": {
+      "baseRate": 18.5,
+      "addonFee": 7.25,
+      "tiers": [
+        {
+          "upTo": 4000,
+          "rate": 5.2
+        },
+        {
+          "upTo": null,
+          "rate": 5.8
+        }
+      ]
+    },
+    "whatIf": {
+      "baseRate": 18.5,
+      "addonFee": 7.25,
+      "tiers": [
+        {
+          "upTo": 3000,
+          "rate": 5.5
+        },
+        {
+          "upTo": null,
+          "rate": 7.2
+        }
+      ]
+    }
+  }
+}

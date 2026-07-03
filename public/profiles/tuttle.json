@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Tuttle",
+    "source": "preset"
+  },
+  "demographics": {
+    "medianHouseholdIncome": 61000,
+    "povertyIncomeThreshold": 18000,
+    "pctBelowPoverty": 17
+  },
+  "system": {
+    "waterLossPct": 10,
+    "compareUsageLevels": [
+      2000,
+      5000,
+      10000
+    ]
+  },
+  "customerClasses": [
+    {
+      "id": "residential",
+      "name": "Residential",
+      "kind": "residential",
+      "outsideCityLimits": false,
+      "customerCount": 3700,
+      "avgMonthlyUsage": 5200
+    }
+  ],
+  "financial": {
+    "operatingCost": 950000,
+    "existingDebt": {
+      "annualPayment": 120000,
+      "remainingYears": 20
+    },
+    "projectionYears": 20,
+    "infrastructure": {
+      "replacementCost": 6000000,
+      "assetLifespanYears": 50,
+      "fundingMethod": "straight-line"
+    },
+    "reserves": {
+      "startingBalance": 0,
+      "target": 700000,
+      "targetYear": 20,
+      "interestPct": 2,
+      "includeInRevenueNeed": true
+    },
+    "inflationPct": 3,
+    "customerGrowthPct": 0.7,
+    "interestAdjustmentPct": 0.3,
+    "projects": [
+      {
+        "id": "project-1",
+        "name": "Storage Tank",
+        "cost": 800000,
+        "year": 5,
+        "funding": "loan",
+        "loanTermYears": 50,
+        "loanInterestPct": 2
+      }
+    ],
+    "loans": [
+      {
+        "id": "loan-1",
+        "name": "Distribution Main Replacement Loan",
+        "amount": 900000,
+        "interestPct": 2.8,
+        "termYears": 20,
+        "startYear": 3
+      }
+    ],
+    "grants": [
+      {
+        "id": "grant-1",
+        "name": "State Water Board Grant",
+        "amount": 250000,
+        "year": 2
+      }
+    ]
+  },
+  "rates": {
+    "current": {
+      "baseRate": 10,
+      "addonFee": 0,
+      "tiers": [
+        {
+          "upTo": 2000,
+          "rate": 3.2
+        },
+        {
+          "upTo": 5000,
+          "rate": 4.2
+        },
+        {
+          "upTo": 10000,
+          "rate": 6.2
+        },
+        {
+          "upTo": null,
+          "rate": 7.5
+        }
+      ]
+    },
+    "whatIf": {
+      "baseRate": 18,
+      "addonFee": 2,
+      "tiers": [
+        {
+          "upTo": 2000,
+          "rate": 5.2
+        },
+        {
+          "upTo": 5000,
+          "rate": 6.8
+        },
+        {
+          "upTo": 10000,
+          "rate": 8.8
+        },
+        {
+          "upTo": null,
+          "rate": 10.5
+        }
+      ]
+    }
+  }
+}

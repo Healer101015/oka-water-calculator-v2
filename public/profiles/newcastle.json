@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Newcastle",
+    "source": "preset"
+  },
+  "demographics": {
+    "medianHouseholdIncome": 69000,
+    "povertyIncomeThreshold": 19000,
+    "pctBelowPoverty": 13
+  },
+  "system": {
+    "waterLossPct": 9,
+    "compareUsageLevels": [
+      2000,
+      5000,
+      10000
+    ]
+  },
+  "customerClasses": [
+    {
+      "id": "residential",
+      "name": "Residential",
+      "kind": "residential",
+      "outsideCityLimits": false,
+      "customerCount": 5200,
+      "avgMonthlyUsage": 5400
+    }
+  ],
+  "financial": {
+    "operatingCost": 1600000,
+    "existingDebt": {
+      "annualPayment": 210000,
+      "remainingYears": 20
+    },
+    "projectionYears": 20,
+    "infrastructure": {
+      "replacementCost": 9000000,
+      "assetLifespanYears": 50,
+      "fundingMethod": "straight-line"
+    },
+    "reserves": {
+      "startingBalance": 0,
+      "target": 1200000,
+      "targetYear": 20,
+      "interestPct": 2.2,
+      "includeInRevenueNeed": true
+    },
+    "inflationPct": 3,
+    "customerGrowthPct": 1.2,
+    "interestAdjustmentPct": 0.3,
+    "projects": [
+      {
+        "id": "project-1",
+        "name": "Plant Expansion",
+        "cost": 1200000,
+        "year": 7,
+        "funding": "reserves",
+        "loanTermYears": 50,
+        "loanInterestPct": 2.2
+      }
+    ],
+    "loans": [
+      {
+        "id": "loan-1",
+        "name": "Plant Expansion Loan",
+        "amount": 1500000,
+        "interestPct": 3.1,
+        "termYears": 25,
+        "startYear": 4
+      }
+    ],
+    "grants": [
+      {
+        "id": "grant-1",
+        "name": "Federal Infrastructure Grant",
+        "amount": 400000,
+        "year": 3
+      }
+    ]
+  },
+  "rates": {
+    "current": {
+      "baseRate": 11,
+      "addonFee": 1,
+      "tiers": [
+        {
+          "upTo": 2000,
+          "rate": 3.1
+        },
+        {
+          "upTo": 5000,
+          "rate": 4.1
+        },
+        {
+          "upTo": 10000,
+          "rate": 6.1
+        },
+        {
+          "upTo": null,
+          "rate": 7.2
+        }
+      ]
+    },
+    "whatIf": {
+      "baseRate": 22,
+      "addonFee": 3,
+      "tiers": [
+        {
+          "upTo": 2000,
+          "rate": 5.1
+        },
+        {
+          "upTo": 5000,
+          "rate": 7.1
+        },
+        {
+          "upTo": 10000,
+          "rate": 9.1
+        },
+        {
+          "upTo": null,
+          "rate": 11.2
+        }
+      ]
+    }
+  }
+}

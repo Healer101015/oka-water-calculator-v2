@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ada_default",
+    "name": "Ada, Oklahoma",
+    "file": "profiles/ada_default.json"
+  },
+  {
+    "id": "ardmore",
+    "name": "Ardmore, Oklahoma",
+    "file": "profiles/ardmore.json"
+  },
+  {
+    "id": "xl_rural",
+    "name": "Extra-large rural system (example)",
+    "file": "profiles/xl_rural.json"
+  },
+  {
+    "id": "large_rural",
+    "name": "Large rural system (example)",
+    "file": "profiles/large_rural.json"
+  },
+  {
+    "id": "madill",
+    "name": "Madill, Oklahoma",
+    "file": "profiles/madill.json"
+  },
+  {
+    "id": "medium_rural",
+    "name": "Medium rural system (example)",
+    "file": "profiles/medium_rural.json"
+  },
+  {
+    "id": "newcastle",
+    "name": "Newcastle, Oklahoma",
+    "file": "profiles/newcastle.json"
+  },
+  {
+    "id": "small_rural",
+    "name": "Small rural system (example)",
+    "file": "profiles/small_rural.json"
+  },
+  {
+    "id": "tuttle",
+    "name": "Tuttle, Oklahoma",
+    "file": "profiles/tuttle.json"
+  }
+]

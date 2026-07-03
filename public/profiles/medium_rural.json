@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Riverside",
+    "source": "preset"
+  },
+  "demographics": {
+    "medianHouseholdIncome": 42500,
+    "povertyIncomeThreshold": 27500,
+    "pctBelowPoverty": 14
+  },
+  "system": {
+    "waterLossPct": 12,
+    "compareUsageLevels": [
+      2000,
+      5000,
+      10000
+    ]
+  },
+  "customerClasses": [
+    {
+      "id": "residential",
+      "name": "Residential",
+      "kind": "residential",
+      "outsideCityLimits": false,
+      "customerCount": 1200,
+      "avgMonthlyUsage": 5000
+    }
+  ],
+  "financial": {
+    "operatingCost": 650000,
+    "existingDebt": {
+      "annualPayment": 75000,
+      "remainingYears": 20
+    },
+    "projectionYears": 25,
+    "infrastructure": {
+      "replacementCost": 1200000,
+      "assetLifespanYears": 35,
+      "fundingMethod": "straight-line"
+    },
+    "reserves": {
+      "startingBalance": 0,
+      "target": 450000,
+      "targetYear": 10,
+      "interestPct": 1.8,
+      "includeInRevenueNeed": true
+    },
+    "inflationPct": 2.7,
+    "customerGrowthPct": 0.5,
+    "interestAdjustmentPct": 0.3,
+    "projects": [
+      {
+        "id": "project-1",
+        "name": "Distribution System Expansion",
+        "cost": 350000,
+        "year": 2,
+        "funding": "loan",
+        "loanTermYears": 35,
+        "loanInterestPct": 1.8
+      },
+      {
+        "id": "project-2",
+        "name": "SCADA System Upgrade",
+        "cost": 180000,
+        "year": 4,
+        "funding": "reserves",
+        "loanTermYears": 35,
+        "loanInterestPct": 1.8
+      },
+      {
+        "id": "project-3",
+        "name": "Water Quality Monitoring Equipment",
+        "cost": 75000,
+        "year": 7,
+        "funding": "reserves",
+        "loanTermYears": 35,
+        "loanInterestPct": 1.8
+      }
+    ],
+    "loans": [
+      {
+        "id": "loan-1",
+        "name": "Treatment Plant Upgrade",
+        "amount": 750000,
+        "interestPct": 3.2,
+        "termYears": 25,
+        "startYear": 0
+      },
+      {
+        "id": "loan-2",
+        "name": "Water Tower Maintenance",
+        "amount": 125000,
+        "interestPct": 2.8,
+        "termYears": 10,
+        "startYear": 0
+      }
+    ],
+    "grants": [
+      {
+        "id": "grant-1",
+        "name": "Rural Development Grant",
+        "amount": 200000,
+        "year": 3
+      },
+      {
+        "id": "grant-2",
+        "name": "State Water Fund Grant",
+        "amount": 125000,
+        "year": 6
+      }
+    ]
+  },
+  "rates": {
+    "current": {
+      "baseRate": 20,
+      "addonFee": 8,
+      "tiers": [
+        {
+          "upTo": 3000,
+          "rate": 7.5
+        },
+        {
+          "upTo": 7000,
+          "rate": 8.75
+        },
+        {
+          "upTo": null,
+          "rate": 10.25
+        }
+      ]
+    },
+    "whatIf": {
+      "baseRate": 27,
+      "addonFee": 10,
+      "tiers": [
+        {
+          "upTo": 3000,
+          "rate": 9
+        },
+        {
+          "upTo": 7000,
+          "rate": 11
+        },
+        {
+          "upTo": 15000,
+          "rate": 13.5
+        },
+        {
+          "upTo": null,
+          "rate": 16
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Cedar Creek",
+    "source": "preset"
+  },
+  "demographics": {
+    "medianHouseholdIncome": 38500,
+    "povertyIncomeThreshold": 26500,
+    "pctBelowPoverty": 18
+  },
+  "system": {
+    "waterLossPct": 15,
+    "compareUsageLevels": [
+      2000,
+      5000,
+      10000
+    ]
+  },
+  "customerClasses": [
+    {
+      "id": "residential",
+      "name": "Residential",
+      "kind": "residential",
+      "outsideCityLimits": false,
+      "customerCount": 450,
+      "avgMonthlyUsage": 4200
+    }
+  ],
+  "financial": {
+    "operatingCost": 240000,
+    "existingDebt": {
+      "annualPayment": 12000,
+      "remainingYears": 20
+    },
+    "projectionYears": 20,
+    "infrastructure": {
+      "replacementCost": 500000,
+      "assetLifespanYears": 40,
+      "fundingMethod": "straight-line"
+    },
+    "reserves": {
+      "startingBalance": 0,
+      "target": 150000,
+      "targetYear": 8,
+      "interestPct": 1.2,
+      "includeInRevenueNeed": true
+    },
+    "inflationPct": 2.5,
+    "customerGrowthPct": 0.1,
+    "interestAdjustmentPct": 0.2,
+    "projects": [
+      {
+        "id": "project-1",
+        "name": "Water Line Replacement",
+        "cost": 150000,
+        "year": 3,
+        "funding": "loan",
+        "loanTermYears": 40,
+        "loanInterestPct": 1.2
+      },
+      {
+        "id": "project-2",
+        "name": "Meter Replacements",
+        "cost": 75000,
+        "year": 5,
+        "funding": "reserves",
+        "loanTermYears": 40,
+        "loanInterestPct": 1.2
+      }
+    ],
+    "loans": [
+      {
+        "id": "loan-1",
+        "name": "Storage Tank Loan",
+        "amount": 200000,
+        "interestPct": 2.5,
+        "termYears": 20,
+        "startYear": 0
+      }
+    ],
+    "grants": [
+      {
+        "id": "grant-1",
+        "name": "EPA Small System Assistance",
+        "amount": 50000,
+        "year": 2
+      }
+    ]
+  },
+  "rates": {
+    "current": {
+      "baseRate": 18,
+      "addonFee": 5,
+      "tiers": [
+        {
+          "upTo": 2000,
+          "rate": 6.5
+        },
+        {
+          "upTo": null,
+          "rate": 7.25
+        }
+      ]
+    },
+    "whatIf": {
+      "baseRate": 23,
+      "addonFee": 7,
+      "tiers": [
+        {
+          "upTo": 2000,
+          "rate": 8
+        },
+        {
+          "upTo": 5000,
+          "rate": 9.5
+        },
+        {
+          "upTo": null,
+          "rate": 12
+        }
+      ]
+    }
+  }
+}

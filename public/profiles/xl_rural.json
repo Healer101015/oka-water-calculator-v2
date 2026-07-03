@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Mountain Springs",
+    "source": "preset"
+  },
+  "demographics": {
+    "medianHouseholdIncome": 52000,
+    "povertyIncomeThreshold": 29000,
+    "pctBelowPoverty": 9
+  },
+  "system": {
+    "waterLossPct": 8,
+    "compareUsageLevels": [
+      2000,
+      5000,
+      10000
+    ]
+  },
+  "customerClasses": [
+    {
+      "id": "residential",
+      "name": "Residential",
+      "kind": "residential",
+      "outsideCityLimits": false,
+      "customerCount": 8000,
+      "avgMonthlyUsage": 6000
+    }
+  ],
+  "financial": {
+    "operatingCost": 3500000,
+    "existingDebt": {
+      "annualPayment": 650000,
+      "remainingYears": 20
+    },
+    "projectionYears": 30,
+    "infrastructure": {
+      "replacementCost": 7500000,
+      "assetLifespanYears": 45,
+      "fundingMethod": "straight-line"
+    },
+    "reserves": {
+      "startingBalance": 0,
+      "target": 2000000,
+      "targetYear": 15,
+      "interestPct": 2.5,
+      "includeInRevenueNeed": true
+    },
+    "inflationPct": 2.3,
+    "customerGrowthPct": 1.2,
+    "interestAdjustmentPct": 0.5,
+    "projects": [
+      {
+        "id": "project-1",
+        "name": "Commercial District Fire Protection",
+        "cost": 1250000,
+        "year": 2,
+        "funding": "loan",
+        "loanTermYears": 45,
+        "loanInterestPct": 2.5
+      },
+      {
+        "id": "project-2",
+        "name": "Smart Water Infrastructure",
+        "cost": 2000000,
+        "year": 4,
+        "funding": "loan",
+        "loanTermYears": 45,
+        "loanInterestPct": 2.5
+      },
+      {
+        "id": "project-3",
+        "name": "Water Conservation Program",
+        "cost": 750000,
+        "year": 6,
+        "funding": "reserves",
+        "loanTermYears": 45,
+        "loanInterestPct": 2.5
+      },
+      {
+        "id": "project-4",
+        "name": "Pressure Zone Optimization",
+        "cost": 850000,
+        "year": 9,
+        "funding": "reserves",
+        "loanTermYears": 45,
+        "loanInterestPct": 2.5
+      },
+      {
+        "id": "project-5",
+        "name": "Emergency Backup Systems",
+        "cost": 650000,
+        "year": 12,
+        "funding": "reserves",
+        "loanTermYears": 45,
+        "loanInterestPct": 2.5
+      }
+    ],
+    "loans": [
+      {
+        "id": "loan-1",
+        "name": "Integrated Water System Plan",
+        "amount": 4500000,
+        "interestPct": 3.1,
+        "termYears": 30,
+        "startYear": 0
+      },
+      {
+        "id": "loan-2",
+        "name": "Distribution Network Modernization",
+        "amount": 2800000,
+        "interestPct": 2.9,
+        "termYears": 25,
+        "startYear": 0
+      },
+      {
+        "id": "loan-3",
+        "name": "Treatment Technology Upgrade",
+        "amount": 1200000,
+        "interestPct": 2.5,
+        "termYears": 20,
+        "startYear": 0
+      },
+      {
+        "id": "loan-4",
+        "name": "Emergency Interconnection Project",
+        "amount": 850000,
+        "interestPct": 2.2,
+        "termYears": 15,
+        "startYear": 0
+      }
+    ],
+    "grants": [
+      {
+        "id": "grant-1",
+        "name": "Regional Water Partnership",
+        "amount": 1200000,
+        "year": 1
+      },
+      {
+        "id": "grant-2",
+        "name": "State Capital Improvement Fund",
+        "amount": 1500000,
+        "year": 3
+      },
+      {
+        "id": "grant-3",
+        "name": "Federal Infrastructure Program",
+        "amount": 2000000,
+        "year": 5
+      },
+      {
+        "id": "grant-4",
+        "name": "Water Innovation Grant",
+        "amount": 750000,
+        "year": 8
+      }
+    ]
+  },
+  "rates": {
+    "current": {
+      "baseRate": 24,
+      "addonFee": 12,
+      "tiers": [
+        {
+          "upTo": 3000,
+          "rate": 8.25
+        },
+        {
+          "upTo": 8000,
+          "rate": 10.5
+        },
+        {
+          "upTo": 15000,
+          "rate": 13
+        },
+        {
+          "upTo": null,
+          "rate": 16.5
+        }
+      ]
+    },
+    "whatIf": {
+      "baseRate": 32,
+      "addonFee": 15,
+      "tiers": [
+        {
+          "upTo": 3000,
+          "rate": 10
+        },
+        {
+          "upTo": 8000,
+          "rate": 13.5
+        },
+        {
+          "upTo": 15000,
+          "rate": 17
+        },
+        {
+          "upTo": null,
+          "rate": 22
+        }
+      ]
+    }
+  }
+}

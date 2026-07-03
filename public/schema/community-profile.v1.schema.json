@@ -1,0 +1,691 @@
+{
+  "$id": "https://oka-water-tool/community-profile.v1.schema.json",
+  "title": "Oka Community Profile v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "preset",
+            "import",
+            "powerpages"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "demographics": {
+      "type": "object",
+      "properties": {
+        "medianHouseholdIncome": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "povertyIncomeThreshold": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pctBelowPoverty": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "otherMonthlyUtilityBill": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "medianHouseholdIncome",
+        "povertyIncomeThreshold"
+      ]
+    },
+    "system": {
+      "type": "object",
+      "properties": {
+        "waterLossPct": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 75
+        },
+        "compareUsageLevels": {
+          "default": [
+            2000,
+            5000,
+            10000
+          ],
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "customerClasses": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "commercial",
+              "industrial",
+              "wholesale",
+              "institutional",
+              "other"
+            ]
+          },
+          "outsideCityLimits": {
+            "default": false,
+            "type": "boolean"
+          },
+          "customerCount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "avgMonthlyUsage": {
+            "type": "number",
+            "minimum": 0
+          },
+          "usageDistribution": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "usage": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "share": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "usage",
+                "share"
+              ]
+            }
+          },
+          "rateMultipliers": {
+            "type": "object",
+            "properties": {
+              "base": {
+                "default": 1,
+                "type": "number",
+                "minimum": 0
+              },
+              "addon": {
+                "default": 1,
+                "type": "number",
+                "minimum": 0
+              },
+              "volumetric": {
+                "default": 1,
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "rateOverride": {
+            "type": "object",
+            "properties": {
+              "baseRate": {
+                "type": "number",
+                "minimum": 0
+              },
+              "addonFee": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tiers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "upTo": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rate": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "upTo",
+                    "rate"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "baseRate",
+              "addonFee",
+              "tiers"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "customerCount",
+          "avgMonthlyUsage"
+        ]
+      }
+    },
+    "financial": {
+      "type": "object",
+      "properties": {
+        "operatingCost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "existingDebt": {
+          "type": "object",
+          "properties": {
+            "annualPayment": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            },
+            "remainingYears": {
+              "default": 20,
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "projectionYears": {
+          "default": 15,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "infrastructure": {
+          "type": "object",
+          "properties": {
+            "replacementCost": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assetLifespanYears": {
+              "type": "number",
+              "minimum": 0
+            },
+            "fundingMethod": {
+              "default": "sinking-fund",
+              "type": "string",
+              "enum": [
+                "sinking-fund",
+                "straight-line"
+              ]
+            }
+          },
+          "required": [
+            "replacementCost",
+            "assetLifespanYears"
+          ]
+        },
+        "reserves": {
+          "type": "object",
+          "properties": {
+            "startingBalance": {
+              "default": 0,
+              "type": "number"
+            },
+            "target": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            },
+            "targetYear": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "interestPct": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            },
+            "includeInRevenueNeed": {
+              "default": true,
+              "type": "boolean"
+            }
+          }
+        },
+        "inflationPct": {
+          "default": 2.5,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "customerGrowthPct": {
+          "default": 0,
+          "type": "number",
+          "minimum": -10,
+          "maximum": 25
+        },
+        "interestAdjustmentPct": {
+          "default": 0,
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "projects": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cost": {
+                "type": "number",
+                "minimum": 0
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "funding": {
+                "type": "string",
+                "enum": [
+                  "reserves",
+                  "loan",
+                  "grant"
+                ]
+              },
+              "loanTermYears": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "loanInterestPct": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "cost",
+              "year",
+              "funding"
+            ]
+          }
+        },
+        "loans": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "interestPct": {
+                "type": "number",
+                "minimum": 0
+              },
+              "termYears": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "startYear": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "amount",
+              "interestPct",
+              "termYears",
+              "startYear"
+            ]
+          }
+        },
+        "grants": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "amount",
+              "year"
+            ]
+          }
+        }
+      },
+      "required": [
+        "operatingCost",
+        "existingDebt",
+        "infrastructure",
+        "reserves"
+      ]
+    },
+    "rates": {
+      "type": "object",
+      "properties": {
+        "current": {
+          "type": "object",
+          "properties": {
+            "baseRate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "addonFee": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tiers": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "upTo": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rate": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "upTo",
+                  "rate"
+                ]
+              }
+            }
+          },
+          "required": [
+            "baseRate",
+            "addonFee",
+            "tiers"
+          ]
+        },
+        "whatIf": {
+          "type": "object",
+          "properties": {
+            "baseRate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "addonFee": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tiers": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "upTo": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rate": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "upTo",
+                  "rate"
+                ]
+              }
+            }
+          },
+          "required": [
+            "baseRate",
+            "addonFee",
+            "tiers"
+          ]
+        }
+      },
+      "required": [
+        "current",
+        "whatIf"
+      ]
+    },
+    "advisorSettings": {
+      "type": "object",
+      "properties": {
+        "epaThresholdPct": {
+          "default": 2.5,
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 20
+        },
+        "affordabilityBasis": {
+          "default": "water-only",
+          "type": "string",
+          "enum": [
+            "water-only",
+            "combined"
+          ]
+        },
+        "maxAnnualIncreasePct": {
+          "default": 12,
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "minAnnualIncreasePctWhileInDeficit": {
+          "default": 2,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "revenueSplit": {
+          "default": {
+            "basePct": 30,
+            "addonPct": 20,
+            "volumetricPct": 50
+          },
+          "type": "object",
+          "properties": {
+            "basePct": {
+              "default": 30,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "addonPct": {
+              "default": 20,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "volumetricPct": {
+              "default": 50,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "tierMultipliers": {
+          "default": [
+            1,
+            1.5,
+            2.5,
+            4
+          ],
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "tierLimitFactors": {
+          "default": [
+            0.5,
+            1.2,
+            2.5
+          ],
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "solvency": {
+          "default": {
+            "maxIterations": 200,
+            "stepPct": 0.5
+          },
+          "type": "object",
+          "properties": {
+            "maxIterations": {
+              "default": 200,
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "stepPct": {
+              "default": 0.5,
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "targets": {
+          "default": {
+            "operatingRatio": 1.25,
+            "dscr": 1.2
+          },
+          "type": "object",
+          "properties": {
+            "operatingRatio": {
+              "default": 1.25,
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "dscr": {
+              "default": 1.2,
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "meta",
+    "demographics",
+    "system",
+    "customerClasses",
+    "financial",
+    "rates"
+  ]
+}

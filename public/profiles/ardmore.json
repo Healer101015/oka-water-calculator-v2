@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Ardmore",
+    "source": "preset"
+  },
+  "demographics": {
+    "medianHouseholdIncome": 51000,
+    "povertyIncomeThreshold": 17000,
+    "pctBelowPoverty": 21
+  },
+  "system": {
+    "waterLossPct": 14,
+    "compareUsageLevels": [
+      2000,
+      5000,
+      10000
+    ]
+  },
+  "customerClasses": [
+    {
+      "id": "residential",
+      "name": "Residential",
+      "kind": "residential",
+      "outsideCityLimits": false,
+      "customerCount": 9500,
+      "avgMonthlyUsage": 5600
+    }
+  ],
+  "financial": {
+    "operatingCost": 3200000,
+    "existingDebt": {
+      "annualPayment": 400000,
+      "remainingYears": 20
+    },
+    "projectionYears": 20,
+    "infrastructure": {
+      "replacementCost": 18000000,
+      "assetLifespanYears": 50,
+      "fundingMethod": "straight-line"
+    },
+    "reserves": {
+      "startingBalance": 0,
+      "target": 2500000,
+      "targetYear": 20,
+      "interestPct": 2.5,
+      "includeInRevenueNeed": true
+    },
+    "inflationPct": 3,
+    "customerGrowthPct": 0.5,
+    "interestAdjustmentPct": 0.3,
+    "projects": [
+      {
+        "id": "project-1",
+        "name": "Transmission Main",
+        "cost": 2500000,
+        "year": 10,
+        "funding": "loan",
+        "loanTermYears": 50,
+        "loanInterestPct": 2.5
+      }
+    ],
+    "loans": [
+      {
+        "id": "loan-1",
+        "name": "Transmission Main Loan",
+        "amount": 3000000,
+        "interestPct": 3.5,
+        "termYears": 30,
+        "startYear": 6
+      }
+    ],
+    "grants": [
+      {
+        "id": "grant-1",
+        "name": "USDA Rural Dev Grant",
+        "amount": 800000,
+        "year": 4
+      }
+    ]
+  },
+  "rates": {
+    "current": {
+      "baseRate": 12,
+      "addonFee": 1,
+      "tiers": [
+        {
+          "upTo": 2000,
+          "rate": 2.9
+        },
+        {
+          "upTo": 5000,
+          "rate": 3.9
+        },
+        {
+          "upTo": 10000,
+          "rate": 5.9
+        },
+        {
+          "upTo": null,
+          "rate": 7.1
+        }
+      ]
+    },
+    "whatIf": {
+      "baseRate": 25,
+      "addonFee": 4,
+      "tiers": [
+        {
+          "upTo": 2000,
+          "rate": 5.9
+        },
+        {
+          "upTo": 5000,
+          "rate": 7.9
+        },
+        {
+          "upTo": 10000,
+          "rate": 10.9
+        },
+        {
+          "upTo": null,
+          "rate": 13.1
+        }
+      ]
+    }
+  }
+}

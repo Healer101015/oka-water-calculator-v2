@@ -1,0 +1,46 @@
+/*
+ * Oka' theme layer over Bootstrap 5: brand colors via CSS variable overrides.
+ * Palette anchored on a deep water blue with warm neutral surfaces.
+ */
+:root {
+  --bs-primary: #1c5cab;
+  --bs-primary-rgb: 28, 92, 171;
+  --bs-link-color: #1c5cab;
+  --bs-link-hover-color: #104281;
+  --bs-body-bg: #f9f9f7;
+}
+
+.btn-primary {
+  --bs-btn-bg: #1c5cab;
+  --bs-btn-border-color: #1c5cab;
+  --bs-btn-hover-bg: #104281;
+  --bs-btn-hover-border-color: #104281;
+  --bs-btn-active-bg: #0d366b;
+  --bs-btn-active-border-color: #0d366b;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #1c5cab;
+  --bs-btn-border-color: #1c5cab;
+  --bs-btn-hover-bg: #1c5cab;
+  --bs-btn-hover-border-color: #1c5cab;
+  --bs-btn-active-bg: #1c5cab;
+  --bs-btn-active-border-color: #1c5cab;
+}
+
+.bg-primary-subtle {
+  background-color: #e7eef8 !important;
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+}
+
+.card {
+  --bs-card-border-color: rgba(11, 11, 11, 0.1);
+}
+
+/* Keep number inputs readable in dense tables */
+input[type='number'] {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Blue Valley",
+    "source": "preset"
+  },
+  "demographics": {
+    "medianHouseholdIncome": 48500,
+    "povertyIncomeThreshold": 28000,
+    "pctBelowPoverty": 11
+  },
+  "system": {
+    "waterLossPct": 10,
+    "compareUsageLevels": [
+      2000,
+      5000,
+      10000
+    ]
+  },
+  "customerClasses": [
+    {
+      "id": "residential",
+      "name": "Residential",
+      "kind": "residential",
+      "outsideCityLimits": false,
+      "customerCount": 3500,
+      "avgMonthlyUsage": 5500
+    }
+  ],
+  "financial": {
+    "operatingCost": 1750000,
+    "existingDebt": {
+      "annualPayment": 225000,
+      "remainingYears": 20
+    },
+    "projectionYears": 30,
+    "infrastructure": {
+      "replacementCost": 3500000,
+      "assetLifespanYears": 40,
+      "fundingMethod": "straight-line"
+    },
+    "reserves": {
+      "startingBalance": 0,
+      "target": 950000,
+      "targetYear": 12,
+      "interestPct": 2.1,
+      "includeInRevenueNeed": true
+    },
+    "inflationPct": 2.4,
+    "customerGrowthPct": 0.8,
+    "interestAdjustmentPct": 0.4,
+    "projects": [
+      {
+        "id": "project-1",
+        "name": "Industrial Zone Water Main",
+        "cost": 750000,
+        "year": 2,
+        "funding": "loan",
+        "loanTermYears": 40,
+        "loanInterestPct": 2.1
+      },
+      {
+        "id": "project-2",
+        "name": "Automated Meter Reading System",
+        "cost": 650000,
+        "year": 3,
+        "funding": "loan",
+        "loanTermYears": 40,
+        "loanInterestPct": 2.1
+      },
+      {
+        "id": "project-3",
+        "name": "Water Resource Plan Implementation",
+        "cost": 350000,
+        "year": 5,
+        "funding": "reserves",
+        "loanTermYears": 40,
+        "loanInterestPct": 2.1
+      },
+      {
+        "id": "project-4",
+        "name": "Booster Pump Station Upgrades",
+        "cost": 220000,
+        "year": 8,
+        "funding": "reserves",
+        "loanTermYears": 40,
+        "loanInterestPct": 2.1
+      }
+    ],
+    "loans": [
+      {
+        "id": "loan-1",
+        "name": "Water Supply Reservoir Project",
+        "amount": 2500000,
+        "interestPct": 3,
+        "termYears": 30,
+        "startYear": 0
+      },
+      {
+        "id": "loan-2",
+        "name": "Treatment Plant Expansion",
+        "amount": 1200000,
+        "interestPct": 2.9,
+        "termYears": 25,
+        "startYear": 0
+      },
+      {
+        "id": "loan-3",
+        "name": "Energy Efficiency Upgrades",
+        "amount": 450000,
+        "interestPct": 2.5,
+        "termYears": 15,
+        "startYear": 0
+      }
+    ],
+    "grants": [
+      {
+        "id": "grant-1",
+        "name": "State Infrastructure Fund",
+        "amount": 500000,
+        "year": 1
+      },
+      {
+        "id": "grant-2",
+        "name": "Federal Water Quality Improvement",
+        "amount": 750000,
+        "year": 4
+      },
+      {
+        "id": "grant-3",
+        "name": "Drought Resilience Program",
+        "amount": 320000,
+        "year": 7
+      }
+    ]
+  },
+  "rates": {
+    "current": {
+      "baseRate": 22,
+      "addonFee": 10,
+      "tiers": [
+        {
+          "upTo": 3000,
+          "rate": 7.75
+        },
+        {
+          "upTo": 8000,
+          "rate": 9.25
+        },
+        {
+          "upTo": 15000,
+          "rate": 11.5
+        },
+        {
+          "upTo": null,
+          "rate": 14
+        }
+      ]
+    },
+    "whatIf": {
+      "baseRate": 28,
+      "addonFee": 12,
+      "tiers": [
+        {
+          "upTo": 3000,
+          "rate": 9.5
+        },
+        {
+          "upTo": 8000,
+          "rate": 12
+        },
+        {
+          "upTo": 15000,
+          "rate": 15
+        },
+        {
+          "upTo": null,
+          "rate": 18
+        }
+      ]
+    }
+  }
+}

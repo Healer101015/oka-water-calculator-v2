@@ -104,6 +104,44 @@ await check('profileUrl deep link loads a hosted profile (Power Pages hook)', as
   await linkPage.close();
 });
 
+// --- Phase 1/2 features: distributions, overrides, budget changes ----------
+await check('usage distribution editor changes revenue', async () => {
+  await page.getByRole('tab', { name: /Revenue|Financial Health/ }).first().click().catch(() => {});
+  const before = await page.locator('body').innerText();
+  const classesCard = page.locator('.card', { hasText: 'Customer classes' }).first();
+  await classesCard.getByLabel(/Enter a usage distribution/).first().check();
+  await classesCard.getByLabel('Bin 1 monthly usage in gallons').waitFor({ timeout: 5000 });
+  // Spread usage across tiers: revenue must differ from the single-average model.
+  await classesCard.getByLabel('Bin 1 monthly usage in gallons').fill('1000');
+  await classesCard.getByLabel('Bin 2 monthly usage in gallons').fill('12000');
+  await page.waitForTimeout(700);
+  const after = await page.locator('body').innerText();
+  if (before === after) throw new Error('results did not change after entering a distribution');
+  // Turn it back off to leave later checks deterministic.
+  await classesCard.getByLabel(/Enter a usage distribution/).first().uncheck();
+  await page.waitForTimeout(400);
+});
+await check('per-class rate override editor appears', async () => {
+  const classesCard = page.locator('.card', { hasText: 'Customer classes' }).first();
+  await classesCard.getByLabel(/This class has its own rate structure/).first().check();
+  await classesCard.getByLabel('Tier 1 rate per 1,000 gallons').first().waitFor({ timeout: 5000 });
+  await classesCard.getByLabel(/This class has its own rate structure/).first().uncheck();
+  await page.waitForTimeout(400);
+});
+await check('planned budget change raises the revenue need', async () => {
+  const before = await page.locator('body').innerText();
+  const finCard = page.locator('.card', { hasText: 'Financial information' }).first();
+  await finCard.getByRole('button', { name: '+ Add budget change' }).click();
+  await finCard.getByLabel('Budget change 1 annual amount in dollars').fill('250000');
+  await finCard.getByLabel('Budget change 1 start year').fill('1');
+  await page.waitForTimeout(700);
+  // The What-If snapshot analyzes year 1, so results must reflect the +$250k need.
+  const after = await page.locator('body').innerText();
+  if (before === after) throw new Error('results did not change after adding a budget change');
+  await finCard.getByRole('button', { name: 'Remove budget change 1' }).click();
+  await page.waitForTimeout(400);
+});
+
 // --- Show Math --------------------------------------------------------------
 await check('Show Math renders calculation traces', async () => {
   await page.getByRole('tab', { name: 'Bills & Affordability' }).click();

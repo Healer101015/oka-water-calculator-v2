@@ -82,13 +82,13 @@ export function advise(profile: CommunityProfile): AdvisorResult {
 export * from './schema/profile';
 export * from './schema/results';
 export { computeBill, billTotal } from './billing';
-export { computeRevenue, effectiveRatesForClass, representativeClass, MONTHS_PER_YEAR } from './revenue';
+export { computeRevenue, effectiveRatesForClass, representativeClass, typicalUsage, normalizedDistribution, MONTHS_PER_YEAR } from './revenue';
 export { annualLoanPayment, debtServiceForYear } from './debt';
 export { straightLineFunding, sinkingFundFunding, annualInfrastructureFunding } from './infrastructure';
 export { assessAffordability, categorizeAffordability, categorizePoverty, DEFAULT_AFFORDABILITY_THRESHOLDS } from './affordability';
 export { computeMetrics, costRecoveryLabel } from './metrics';
 export { assessWaterLoss } from './waterLoss';
-export { revenueNeedForYear, grantsForYear } from './needs';
+export { revenueNeedForYear, grantsForYear, budgetChangesForYear } from './needs';
 export { computeSnapshot } from './snapshot';
 export { project, whatIfRatePlan } from './projection';
 export type { RatePlan } from './projection';

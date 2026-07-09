@@ -7,7 +7,7 @@
  * is provided; otherwise every customer is priced at the class average (the
  * old tool's single-average model).
  */
-import type { CustomerClass, RateStructure } from './schema/profile';
+import type { CustomerClass, RateStructure, UsageHistogramBin } from './schema/profile';
 import type { ClassRevenue, RevenueSplit } from './schema/results';
 import { computeBill } from './billing';
 
@@ -22,6 +22,30 @@ export function effectiveRatesForClass(shared: RateStructure, cls: CustomerClass
     addonFee: shared.addonFee * (m.addon ?? 1),
     tiers: shared.tiers.map((t) => ({ upTo: t.upTo, rate: t.rate * (m.volumetric ?? 1) })),
   };
+}
+
+/**
+ * Usage distribution bins with shares defensively normalized to sum to 1.
+ * Returns null when the class has no usable distribution.
+ */
+export function normalizedDistribution(cls: CustomerClass): UsageHistogramBin[] | null {
+  const dist = cls.usageDistribution;
+  if (!dist || dist.length === 0) return null;
+  const totalShare = dist.reduce((s, b) => s + b.share, 0);
+  if (totalShare <= 0) return null;
+  return dist.map((b) => ({ usage: b.usage, share: b.share / totalShare }));
+}
+
+/**
+ * The usage of a typical customer in this class: the distribution-implied
+ * mean when a distribution is present, else the entered class average. Keeps
+ * billed volume, average bills, and affordability consistent with whatever
+ * usage data the class actually carries.
+ */
+export function typicalUsage(cls: CustomerClass): number {
+  const dist = normalizedDistribution(cls);
+  if (!dist) return cls.avgMonthlyUsage;
+  return dist.reduce((s, b) => s + b.usage * b.share, 0);
 }
 
 function emptySplit(tierCount: number): RevenueSplit {
@@ -43,11 +67,11 @@ export function computeClassRevenue(cls: CustomerClass, shared: RateStructure): 
   split.base = cls.customerCount * rates.baseRate * MONTHS_PER_YEAR;
   split.addon = cls.customerCount * rates.addonFee * MONTHS_PER_YEAR;
 
-  // Usage points to price: distribution bins, or the single class average.
-  const points =
-    cls.usageDistribution && cls.usageDistribution.length > 0
-      ? cls.usageDistribution.map((b) => ({ usage: b.usage, customers: cls.customerCount * b.share }))
-      : [{ usage: cls.avgMonthlyUsage, customers: cls.customerCount }];
+  // Usage points to price: normalized distribution bins, or the class average.
+  const dist = normalizedDistribution(cls);
+  const points = dist
+    ? dist.map((b) => ({ usage: b.usage, customers: cls.customerCount * b.share }))
+    : [{ usage: cls.avgMonthlyUsage, customers: cls.customerCount }];
 
   for (const point of points) {
     const bill = computeBill(point.usage, rates);
@@ -64,7 +88,7 @@ export function computeClassRevenue(cls: CustomerClass, shared: RateStructure): 
     classId: cls.id,
     className: cls.name,
     customerCount: cls.customerCount,
-    avgBill: computeBill(cls.avgMonthlyUsage, rates),
+    avgBill: computeBill(typicalUsage(cls), rates),
     revenue: split,
   };
 }
@@ -102,7 +126,7 @@ export function computeRevenue(
       if (i >= agg.volumetricByTier.length) agg.volumetricByTier.push(0);
       agg.volumetricByTier[i] += cr.revenue.volumetricByTier[i];
     }
-    billedGal += effective.customerCount * effective.avgMonthlyUsage * MONTHS_PER_YEAR;
+    billedGal += effective.customerCount * typicalUsage(effective) * MONTHS_PER_YEAR;
     totalCustomers += effective.customerCount;
   }
 

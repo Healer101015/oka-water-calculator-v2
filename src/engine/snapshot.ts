@@ -9,7 +9,7 @@ import { assessAffordability, categorizeAffordability, type AffordabilityThresho
 import { computeBill } from './billing';
 import { computeMetrics } from './metrics';
 import { revenueNeedForYear } from './needs';
-import { computeRevenue, effectiveRatesForClass, representativeClass } from './revenue';
+import { computeRevenue, effectiveRatesForClass, representativeClass, typicalUsage } from './revenue';
 import { assessWaterLoss } from './waterLoss';
 import { type Tracer, noTrace } from './trace';
 
@@ -32,7 +32,7 @@ export function computeSnapshot(
 
   const repClass = representativeClass(profile.customerClasses);
   const repRates = effectiveRatesForClass(rates, repClass);
-  const representativeBill = computeBill(repClass.avgMonthlyUsage, repRates, tracer);
+  const representativeBill = computeBill(typicalUsage(repClass), repRates, tracer);
   const affordability = assessAffordability(representativeBill.total, profile.demographics, thresholds, tracer);
 
   const reserves = profile.financial.reserves;

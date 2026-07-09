@@ -23,7 +23,7 @@ import { computeBill } from './billing';
 import { newLoansInYear } from './debt';
 import { computeMetrics } from './metrics';
 import { revenueNeedForYear } from './needs';
-import { computeRevenue, effectiveRatesForClass, representativeClass } from './revenue';
+import { computeRevenue, effectiveRatesForClass, representativeClass, typicalUsage } from './revenue';
 import { affordabilityThresholdsFor } from './snapshot';
 
 /** Supplies the rate structure in effect for each projection year. */
@@ -87,7 +87,7 @@ export function project(
     }
 
     const repRates = effectiveRatesForClass(rates, repClass);
-    const repBill = computeBill(repClass.avgMonthlyUsage, repRates);
+    const repBill = computeBill(typicalUsage(repClass), repRates);
     const affordability = assessAffordability(repBill.total, profile.demographics, thresholds);
 
     const metrics = computeMetrics({

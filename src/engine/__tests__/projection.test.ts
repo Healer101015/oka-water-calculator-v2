@@ -97,4 +97,39 @@ describe('project', () => {
       expect(p[1].reserves.interestEarned).toBeCloseTo(p[1].reserves.opening * 0.03, 6);
     }
   });
+
+  describe('planned budget changes', () => {
+    it('applies a permanent change from its start year, inflated with base O&M', () => {
+      const withChange = fromLegacyState(baseLegacy);
+      withChange.financial.budgetChanges = [
+        { id: 'op', name: 'Second operator', annualAmount: 62000, startYear: 2 },
+      ];
+      const p = project(withChange, whatIfRatePlan(withChange));
+      expect(p[1].operatingCost).toBeCloseTo(500000 * 1.02);
+      expect(p[2].operatingCost).toBeCloseTo(562000 * Math.pow(1.02, 2));
+      expect(p[5].operatingCost).toBeCloseTo(562000 * Math.pow(1.02, 5));
+    });
+
+    it('honors an end year (inclusive) and allows savings (negative amounts)', () => {
+      const withChange = fromLegacyState(baseLegacy);
+      withChange.financial.budgetChanges = [
+        { id: 'save', name: 'Leak-repair savings', annualAmount: -18000, startYear: 1, endYear: 3 },
+      ];
+      const p = project(withChange, whatIfRatePlan(withChange));
+      expect(p[0].operatingCost).toBeCloseTo(500000);
+      expect(p[1].operatingCost).toBeCloseTo(482000 * 1.02);
+      expect(p[3].operatingCost).toBeCloseTo(482000 * Math.pow(1.02, 3));
+      expect(p[4].operatingCost).toBeCloseTo(500000 * Math.pow(1.02, 4));
+    });
+
+    it('stacks multiple changes and never drives O&M negative', () => {
+      const withChange = fromLegacyState(baseLegacy);
+      withChange.financial.budgetChanges = [
+        { id: 'a', name: 'A', annualAmount: 30000, startYear: 1 },
+        { id: 'b', name: 'B', annualAmount: -700000, startYear: 1 },
+      ];
+      const p = project(withChange, whatIfRatePlan(withChange));
+      expect(p[1].operatingCost).toBe(0); // clamped at zero before inflation
+    });
+  });
 });

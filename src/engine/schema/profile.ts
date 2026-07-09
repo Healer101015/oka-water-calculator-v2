@@ -118,9 +118,27 @@ export const GrantSchema = z.object({
   year: z.int().min(0),
 });
 
+/**
+ * A planned change to the annual operating budget: "second operator from
+ * year 2, +$62,000", "leak-repair contract savings, −$18,000 years 1–5".
+ * Amounts are in year-0 dollars and inflate with the base O&M.
+ */
+export const BudgetChangeSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  /** Change to annual O&M in year-0 dollars; negative = savings. */
+  annualAmount: z.number(),
+  /** First projection year the change applies (0 = already in effect). */
+  startYear: z.int().min(0),
+  /** Optional last year the change applies (inclusive); absent = permanent. */
+  endYear: z.int().min(0).optional(),
+});
+
 export const FinancialInputsSchema = z.object({
   /** Annual operations & maintenance cost, year-0 dollars. */
   operatingCost: z.number().min(0),
+  /** Planned multi-year changes to the operating budget. */
+  budgetChanges: z.array(BudgetChangeSchema).default([]),
   existingDebt: z.object({
     annualPayment: z.number().min(0).default(0),
     remainingYears: z.number().min(0).default(20),
@@ -237,6 +255,7 @@ export type CustomerClass = z.infer<typeof CustomerClassSchema>;
 export type CapitalProject = z.infer<typeof CapitalProjectSchema>;
 export type Loan = z.infer<typeof LoanSchema>;
 export type Grant = z.infer<typeof GrantSchema>;
+export type BudgetChange = z.infer<typeof BudgetChangeSchema>;
 export type FinancialInputs = z.infer<typeof FinancialInputsSchema>;
 export type AdvisorSettings = z.infer<typeof AdvisorSettingsSchema>;
 export type Demographics = z.infer<typeof DemographicsSchema>;

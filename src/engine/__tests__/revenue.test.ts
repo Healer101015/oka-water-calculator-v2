@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeRevenue, effectiveRatesForClass } from '../revenue';
+import { computeRevenue, effectiveRatesForClass, normalizedDistribution, typicalUsage } from '../revenue';
 import type { CustomerClass, RateStructure } from '../schema/profile';
 
 const rates: RateStructure = {
@@ -80,5 +80,55 @@ describe('computeRevenue', () => {
   it('honors countsByClass overrides for projections', () => {
     const { split } = computeRevenue([cls({})], rates, { c: 200 });
     expect(split.total).toBeCloseTo(200 * 43 * 12);
+  });
+
+  it('normalizes distribution shares that do not sum to 1', () => {
+    const exact = computeRevenue(
+      [cls({ usageDistribution: [{ usage: 1000, share: 0.5 }, { usage: 9000, share: 0.5 }] })],
+      rates,
+    ).split.total;
+    const unnormalized = computeRevenue(
+      [cls({ usageDistribution: [{ usage: 1000, share: 0.4 }, { usage: 9000, share: 0.4 }] })],
+      rates,
+    ).split.total;
+    expect(unnormalized).toBeCloseTo(exact, 6);
+  });
+
+  it('typicalUsage is the distribution-implied mean when a distribution exists', () => {
+    const plain = cls({});
+    expect(typicalUsage(plain)).toBe(5000);
+    const spread = cls({
+      avgMonthlyUsage: 5000, // stale entry; distribution wins
+      usageDistribution: [
+        { usage: 2000, share: 0.75 },
+        { usage: 10000, share: 0.25 },
+      ],
+    });
+    expect(typicalUsage(spread)).toBeCloseTo(4000);
+    expect(normalizedDistribution(plain)).toBeNull();
+  });
+
+  it('billed volume follows the distribution-implied mean', () => {
+    const { billedGal } = computeRevenue(
+      [
+        cls({
+          customerCount: 10,
+          avgMonthlyUsage: 5000,
+          usageDistribution: [
+            { usage: 2000, share: 0.5 },
+            { usage: 4000, share: 0.5 },
+          ],
+        }),
+      ],
+      rates,
+    );
+    expect(billedGal).toBeCloseTo(10 * 3000 * 12);
+  });
+
+  it('ignores empty or zero-share distributions', () => {
+    const zero = cls({ usageDistribution: [{ usage: 4000, share: 0 }] });
+    expect(typicalUsage(zero)).toBe(5000);
+    const { split } = computeRevenue([zero], rates);
+    expect(split.total).toBeCloseTo(100 * 43 * 12); // falls back to the average model
   });
 });

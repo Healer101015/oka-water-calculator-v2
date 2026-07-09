@@ -29,6 +29,7 @@
   ],
   "financial": {
     "operatingCost": 950000,
+    "budgetChanges": [],
     "existingDebt": {
       "annualPayment": 120000,
       "remainingYears": 20

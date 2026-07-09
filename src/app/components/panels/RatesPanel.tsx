@@ -6,7 +6,7 @@ import { useAppStore } from '../../state/store';
 import { CollapsibleCard } from '../common/display';
 import { NumberField } from '../common/fields';
 
-function TierEditor({
+export function TierEditor({
   rates,
   onChange,
 }: {

@@ -1,7 +1,137 @@
-/** Financial inputs: O&M, existing debt, infrastructure, reserves, growth. */
+/** Financial inputs: O&M, budget changes, existing debt, infrastructure, reserves, growth. */
 import { useAppStore } from '../../state/store';
 import { CollapsibleCard } from '../common/display';
 import { CheckField, NumberField, SelectField, SliderField } from '../common/fields';
+
+/**
+ * Planned multi-year budget changes: named O&M deltas in year-0 dollars that
+ * start in a given projection year (optionally ending). They answer the
+ * meeting-notes ask that "future budget changes are not incorporated."
+ */
+function BudgetChangesEditor() {
+  const changes = useAppStore((s) => s.profile.financial.budgetChanges);
+  const update = useAppStore((s) => s.updateProfile);
+
+  return (
+    <div>
+      <h3 className="h6 mb-1">Planned budget changes</h3>
+      <p className="text-secondary small mb-2">
+        Known future changes to the operating budget — a new hire, a treatment contract, expected
+        savings. Amounts are in today&apos;s dollars (negative = savings), apply from the start year,
+        and inflate along with the rest of the budget. Leave the end year blank for permanent changes.
+      </p>
+      {changes.length > 0 && (
+        <table className="table table-sm align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Description</th>
+              <th scope="col">Amount / year</th>
+              <th scope="col">From year</th>
+              <th scope="col">Through year</th>
+              <th scope="col" className="text-end">
+                <span className="visually-hidden">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {changes.map((change, i) => (
+              <tr key={change.id}>
+                <td>
+                  <input
+                    type="text"
+                    className="form-control form-control-sm"
+                    aria-label={`Budget change ${i + 1} description`}
+                    value={change.name}
+                    onChange={(e) => update((d) => void (d.financial.budgetChanges[i].name = e.target.value))}
+                  />
+                </td>
+                <td style={{ minWidth: '8rem' }}>
+                  <div className="input-group input-group-sm">
+                    <span className="input-group-text">$</span>
+                    <input
+                      type="number"
+                      className="form-control"
+                      aria-label={`Budget change ${i + 1} annual amount in dollars`}
+                      step={1000}
+                      value={change.annualAmount}
+                      onChange={(e) => {
+                        const n = Number.parseFloat(e.target.value);
+                        if (Number.isFinite(n)) update((d) => void (d.financial.budgetChanges[i].annualAmount = n));
+                      }}
+                    />
+                  </div>
+                </td>
+                <td style={{ maxWidth: '6rem' }}>
+                  <input
+                    type="number"
+                    className="form-control form-control-sm"
+                    aria-label={`Budget change ${i + 1} start year`}
+                    min={0}
+                    step={1}
+                    value={change.startYear}
+                    onChange={(e) => {
+                      const n = Number.parseInt(e.target.value, 10);
+                      if (Number.isFinite(n) && n >= 0) update((d) => void (d.financial.budgetChanges[i].startYear = n));
+                    }}
+                  />
+                </td>
+                <td style={{ maxWidth: '6rem' }}>
+                  <input
+                    type="number"
+                    className="form-control form-control-sm"
+                    aria-label={`Budget change ${i + 1} end year (blank = permanent)`}
+                    min={change.startYear}
+                    step={1}
+                    placeholder="—"
+                    value={change.endYear ?? ''}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      update((d) => {
+                        const b = d.financial.budgetChanges[i];
+                        if (raw === '') {
+                          delete b.endYear;
+                        } else {
+                          const n = Number.parseInt(raw, 10);
+                          if (Number.isFinite(n) && n >= b.startYear) b.endYear = n;
+                        }
+                      });
+                    }}
+                  />
+                </td>
+                <td className="text-end">
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline-danger"
+                    aria-label={`Remove budget change ${i + 1}`}
+                    onClick={() => update((d) => void d.financial.budgetChanges.splice(i, 1))}
+                  >
+                    ✕
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <button
+        type="button"
+        className="btn btn-outline-primary btn-sm"
+        onClick={() =>
+          update((d) =>
+            void d.financial.budgetChanges.push({
+              id: `budget-${Date.now()}`,
+              name: 'New budget change',
+              annualAmount: 0,
+              startYear: 1,
+            }),
+          )
+        }
+      >
+        + Add budget change
+      </button>
+    </div>
+  );
+}
 
 export function FinancialPanel() {
   const fin = useAppStore((s) => s.profile.financial);
@@ -17,6 +147,8 @@ export function FinancialPanel() {
         value={fin.operatingCost}
         onChange={(v) => update((d) => void (d.financial.operatingCost = v))}
       />
+      <BudgetChangesEditor />
+      <hr />
       <div className="row">
         <div className="col-md-6">
           <NumberField

@@ -27,8 +27,9 @@ calculation engine.
   optional combined-utilities basis, and poverty-level burden.
 - Sustainability metrics: operating ratio (target ≥ 1.25), debt service
   coverage ratio (target ≥ 1.2), reserve adequacy, cost recovery %.
-- Multi-year projection: inflation, customer growth, loans, capital projects,
-  grants, reserve roll-forward from a real starting balance.
+- Multi-year projection: inflation, customer growth, planned budget changes
+  (named O&M increases/savings with start and optional end years), loans,
+  capital projects, grants, reserve roll-forward from a real starting balance.
 - **Financial Advisor**: a deterministic, rule-based plan that derives a
   long-term target structure (affordability-capped) and steps rates toward it
   under a rate-shock guard. Not AI; not a certified rate study.
@@ -36,7 +37,9 @@ calculation engine.
 Rate structures support **unlimited tiers** and **multiple customer classes**
 (residential/commercial/industrial/wholesale, inside/outside city limits) via
 multipliers or full per-class overrides, with optional usage-distribution
-histograms for accurate tiered revenue.
+histograms for accurate tiered revenue. All of these are editable in the UI —
+see `docs/ROADMAP.md` for what's planned next (seasonality, data-platform
+integration).
 
 ## Architecture
 

@@ -109,6 +109,7 @@ export const FALLBACK_PROFILE: CommunityProfile = {
   ],
   financial: {
     operatingCost: 500000,
+    budgetChanges: [],
     existingDebt: { annualPayment: 0, remainingYears: 20 },
     projectionYears: 15,
     infrastructure: { replacementCost: 1000000, assetLifespanYears: 40, fundingMethod: 'sinking-fund' },

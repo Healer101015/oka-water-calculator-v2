@@ -21,7 +21,7 @@ import type { AdvisorSettings, CommunityProfile, RateStructure, RateTier } from 
 import type { AdvisorConstraint } from '../schema/results';
 import { computeBill } from '../billing';
 import { revenueNeedForYear } from '../needs';
-import { computeRevenue, effectiveRatesForClass, representativeClass, MONTHS_PER_YEAR } from '../revenue';
+import { computeRevenue, effectiveRatesForClass, normalizedDistribution, representativeClass, typicalUsage, MONTHS_PER_YEAR } from '../revenue';
 
 export function roundToCurrency(value: number): number {
   if (!Number.isFinite(value)) return 0;
@@ -57,7 +57,7 @@ export function deriveIdealRates(
 ): IdealRatesResult {
   const constraintsHit: AdvisorConstraint[] = [];
   const repClass = representativeClass(profile.customerClasses);
-  const avgUsage = repClass.avgMonthlyUsage;
+  const avgUsage = typicalUsage(repClass);
 
   const targetNeed = revenueNeedForYear(profile, 1, { inflate: true }).net;
   const staticAddon = profile.rates.current.addonFee;
@@ -82,17 +82,17 @@ export function deriveIdealRates(
   let overrideRevenue = 0;
   for (const cls of profile.customerClasses) {
     if (cls.rateOverride) {
-      const bill = computeBill(cls.avgMonthlyUsage, cls.rateOverride);
+      const bill = computeBill(typicalUsage(cls), cls.rateOverride);
       overrideRevenue += bill.total * cls.customerCount * MONTHS_PER_YEAR;
       continue;
     }
     const m = cls.rateMultipliers;
     B += cls.customerCount * (m?.base ?? 1);
     A += cls.customerCount * (m?.addon ?? 1);
-    const points =
-      cls.usageDistribution && cls.usageDistribution.length > 0
-        ? cls.usageDistribution.map((b) => ({ usage: b.usage, customers: cls.customerCount * b.share }))
-        : [{ usage: cls.avgMonthlyUsage, customers: cls.customerCount }];
+    const dist = normalizedDistribution(cls);
+    const points = dist
+      ? dist.map((b) => ({ usage: b.usage, customers: cls.customerCount * b.share }))
+      : [{ usage: cls.avgMonthlyUsage, customers: cls.customerCount }];
     for (const p of points) {
       const gals = usageByTier(tiers, p.usage);
       let factor = 0;

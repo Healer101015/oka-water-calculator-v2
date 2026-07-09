@@ -142,16 +142,18 @@ export function deriveIdealRates(
     maxAffordableBill -= profile.demographics.otherMonthlyUtilityBill;
   }
   const repRates = effectiveRatesForClass(rates, repClass);
-  const idealAvgBill = computeBill(avgUsage, repRates).total;
-  if (maxAffordableBill > 0 && idealAvgBill > maxAffordableBill) {
-    const adjustablePart = idealAvgBill - staticAddon;
-    if (adjustablePart > 0) {
-      const excess = idealAvgBill - maxAffordableBill;
-      const scale = Math.max(0, (adjustablePart - excess) / adjustablePart);
-      rates = scaleAdjustable(rates, scale);
-      constraintsHit.push('affordability-cap');
+    const idealAvgBill = computeBill(avgUsage, repRates).total;
+    if (maxAffordableBill > 0 && idealAvgBill > maxAffordableBill) {
+      // Fix: account for add-on multiplier when computing adjustable part
+      const addonMultiplier = repClass.rateMultipliers?.addon ?? 1;
+      const adjustablePart = idealAvgBill - (staticAddon * addonMultiplier);
+      if (adjustablePart > 0) {
+        const excess = idealAvgBill - maxAffordableBill;
+        const scale = Math.max(0, (adjustablePart - excess) / adjustablePart);
+        rates = scaleAdjustable(rates, scale);
+        constraintsHit.push('affordability-cap');
+      }
     }
-  }
 
   return { rates, constraintsHit };
 }
